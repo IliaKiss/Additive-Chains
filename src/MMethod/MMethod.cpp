@@ -67,7 +67,7 @@ int MMethod::get_operations(int degree, int base) {
 
     for (int i = 1; i < digits.size(); i++) {
         if (digits[i]) {
-            if (digits[i] < 5)
+            if (digits[i] < 3)
                 operations++;
             else {
                 auto it = find(init_chain.begin(), init_chain.end(), digits[i]);
@@ -97,7 +97,7 @@ vector<int> MMethod::get_chain(int degree, int base) {
 
     for (int i = 1; i < digits.size(); i++) {
         if (digits[i]) {
-            if (digits[i] < 5)
+            if (digits[i] < 3)
                 chain.push_back(result + digits[i]);
             else {
                 auto it = find(reference.begin(), reference.end(), digits[i]);
