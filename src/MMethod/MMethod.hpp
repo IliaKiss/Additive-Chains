@@ -8,10 +8,13 @@ class MMethod
 {
 private:
     map<int, vector<int>> chains = {{1, {}}, {2, {2}}, {3, {2, 3}}, {4, {2, 4}}, {8, {2, 4, 8}}};
+    map<int, vector<vector<int>>> variants = {{5, {{2, 3, 5}, {2, 4, 5}}}, {6, {{2, 3, 6}, {2, 4, 6}}}, {7, {{2, 3, 5, 7}, {2, 4, 5, 7}, {2, 3, 6, 7}, {2, 4, 6, 7}}}, {9, {{2, 4, 5, 9}, {2, 3, 6, 9}, {2, 4, 8, 9}}}};
 
 public:
-    // конструктор
     MMethod();
+
+    // конструктор
+    MMethod(vector<int> seed);
 
     // переводит число num из десятичной системы в систему счисления base
     static vector<int> ten_to_base(int num, int base);

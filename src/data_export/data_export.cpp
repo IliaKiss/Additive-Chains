@@ -1,9 +1,19 @@
 #include <iostream>
 #include <fstream>
+//#include <limits>
+#include <string>
 
 #include "MMethod.hpp"
 
 using namespace std;
+
+/*std::fstream& GotoLine(std::fstream& file, unsigned int num){
+    file.seekg(std::ios::beg);
+    for(int i=0; i < num - 1; ++i){
+        file.ignore(std::numeric_limits<std::streamsize>::max(),'\n');
+    }
+    return file;
+}*/
 
 // количество операций для степеней от low до high
 // включительно при m от 2 до 9
@@ -90,4 +100,60 @@ void export_chains(int low, int high) {
     }
 
     fout.close();
+}
+
+vector<vector<int>> get_seeds() {
+    vector<vector<int>> seeds;
+    for (int v5 : {0, 1}) {
+        for (int v6 : {0, 1}) {
+            for (int v7 : {0, 1, 2, 3}) {
+                for (int v9 : {0, 1, 2}) {
+                    vector<int> seed = {v5, v6, v7, v9};
+                    seeds.push_back(seed);
+                }
+            }
+        }
+    }
+
+    return seeds;
+}
+
+void seed_check(int low, int high, int low_base, int high_base) {
+    vector<vector<int>> seeds = get_seeds();
+
+    for (int j = low_base; j <= high_base; j++) {
+        if (j == 8)
+            continue;
+
+        fstream fout;
+        string filename = "base" + to_string(j) + "seeds.csv";
+        fout.open(filename, ios::out);
+
+        fout << "Degree,Min seed,Min seed operations";
+        fout << endl;
+
+        for (int i = low; i <= high; i++) {
+            cout << i << endl;
+            fout << i << ',';
+
+            vector<int> min_seed = seeds[0];
+            int min_seed_operations = MMethod(min_seed).get_operations(i, j);
+
+            for (int k = 1; k < seeds.size(); k++) {
+                MMethod m(seeds[k]);
+
+                int seed_operations = m.get_operations(i, j);
+                if (seed_operations < min_seed_operations) {
+                    min_seed = seeds[k];
+                    min_seed_operations = seed_operations;
+                }
+            }
+            fout << min_seed << ',' << min_seed_operations << endl;
+
+            if (i % 1000 == 0)
+                fout.flush();
+        }
+
+        fout.close();
+    }
 }

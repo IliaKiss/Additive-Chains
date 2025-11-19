@@ -6,13 +6,25 @@
 
 using namespace std;
 
+MMethod::MMethod() {
+    vector<int> DEFAULT_SEED = {0, 0, 0, 0};
+
+    chains[5] = variants[5][DEFAULT_SEED[0]];
+    chains[6] = variants[6][DEFAULT_SEED[1]];
+    chains[7] = variants[7][DEFAULT_SEED[2]];
+    chains[9] = variants[9][DEFAULT_SEED[3]];
+}
+
 // в конструкторе можно поменять цепочки для чисел,
 // у которых их несколько
-MMethod::MMethod() {
-    chains[5] = {2, 4, 5};
-    chains[6] = {2, 4, 6};
-    chains[7] = {2, 4, 6, 7};
-    chains[9] = {2, 4, 8, 9};
+MMethod::MMethod(vector<int> seed) {
+    if (seed.size() != 4)
+        throw invalid_argument("Некорректный сид!");
+
+    chains[5] = variants[5][seed[0]];
+    chains[6] = variants[6][seed[1]];
+    chains[7] = variants[7][seed[2]];
+    chains[9] = variants[9][seed[3]];
 }
 
 // переводит число num из десятичной системы в систему счисления base
@@ -130,7 +142,6 @@ vector<int> MMethod::get_chain(int degree, int base) {
 // для удобного вывода числового вектора в консоль/ файл
 ostream &operator<<(ostream &stream, const vector<int> &v) {
     if (!v.empty()) {
-        stream << 1 << ' ';
         for (int i = 0; i < v.size(); i++) {
             stream << v[i];
             if (i != v.size() - 1)
